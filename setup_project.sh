@@ -2,12 +2,19 @@
 set -e
 ​echo "正在展开 Sunset breeze Reader 完整工程目录与生产级代码..."
 ​rm -rf test
-mkdir -p assets/fonts assets/textures 
-lib/core/i18n lib/core/theme lib/core/database lib/core/storage 
-lib/features/bookshelf lib/features/reader/engine lib/features/reader/menu 
-lib/features/wifi_sync lib/features/settings 
-rust/src/api 
-android/app/src/main
+mkdir -p assets/fonts
+mkdir -p assets/textures
+mkdir -p lib/core/i18n
+mkdir -p lib/core/theme
+mkdir -p lib/core/database
+mkdir -p lib/core/storage
+mkdir -p lib/features/bookshelf
+mkdir -p lib/features/reader/engine
+mkdir -p lib/features/reader/menu
+mkdir -p lib/features/wifi_sync
+mkdir -p lib/features/settings
+mkdir -p rust/src/api
+mkdir -p android/app/src/main
 ​0. AndroidManifest.xml (配置应用名称与局域网/存储权限)
 ​cat << 'EOF_MANIFEST' > android/app/src/main/AndroidManifest.xml
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
