@@ -1,11 +1,46 @@
 #!/usr/bin/env bash
 set -e
 ​echo "正在展开 Sunset breeze Reader 完整工程目录与生产级代码..."
-​mkdir -p assets/fonts assets/textures 
+​rm -rf test
+mkdir -p assets/fonts assets/textures 
 lib/core/i18n lib/core/theme lib/core/database lib/core/storage 
 lib/features/bookshelf lib/features/reader/engine lib/features/reader/menu 
 lib/features/wifi_sync lib/features/settings 
-rust/src/api
+rust/src/api 
+android/app/src/main
+​0. AndroidManifest.xml (配置应用名称与局域网/存储权限)
+​cat << 'EOF_MANIFEST' > android/app/src/main/AndroidManifest.xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+<uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+<uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+<application
+android:label="Sunset breeze Reader"
+android:name="${applicationName}"
+android:icon="@mipmap/ic_launcher">
+<activity
+android:name=".MainActivity"
+android:exported="true"
+android:launchMode="singleTop"
+android:theme="@style/LaunchTheme"
+android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+android:hardwareAccelerated="true"
+android:windowSoftInputMode="adjustResize">
+<meta-data
+android:name="io.flutter.embedding.android.NormalTheme"
+android:resource="@style/NormalTheme"/>
+<intent-filter>
+<action android:name="android.intent.action.MAIN"/>
+<category android:name="android.intent.category.LAUNCHER"/>
+</intent-filter>
+</activity>
+<meta-data android:name="flutterEmbedding" android:value="2"/>
+</application>
+</manifest>
+EOF_MANIFEST
 ​1. pubspec.yaml
 ​cat << 'EOF_PUBSPEC' > pubspec.yaml
 name: sunset_breeze_reader
@@ -45,7 +80,7 @@ assets:
 - assets/fonts/
 - assets/textures/
 EOF_PUBSPEC
-​2. rust/Cargo.toml
+​2. rust/Cargo.toml (修复 md-5 -> md5 包名匹配，关闭慢速全量 LTO)
 ​cat << 'EOF_CARGO' > rust/Cargo.toml
 [package]
 name = "sunset_breeze_core"
@@ -56,7 +91,7 @@ crate-type = ["cdylib", "staticlib"]
 ​[dependencies]
 flutter_rust_bridge = "=2.0.0"
 tokio = { version = "1.38", features = ["rt-multi-thread", "macros", "fs", "io-util", "net", "sync", "time"] }
-md-5 = "0.10"
+md5 = { package = "md-5", version = "0.10" }
 hex = "0.4"
 chardetng = "0.1"
 encoding_rs = "0.8"
@@ -75,8 +110,7 @@ thiserror = "1.0"
 uuid = { version = "1.9", features = ["v4"] }
 ​[profile.release]
 opt-level = 3
-lto = true
-codegen-units = 1
+lto = false
 strip = true
 EOF_CARGO
 ​3. rust/src/lib.rs & rust/src/api/mod.rs
@@ -1744,11 +1778,9 @@ import 'package:drift/drift.dart' as drift;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:path/path.dart' as p;
 import 'package:uuid/uuid.dart';
 import '../../core/database/app_database.dart';
 import '../../core/i18n/app_i18n.dart';
-import '../../core/storage/storage_manager.dart';
 import '../../core/theme/font_relief_style.dart';
 import '../../core/theme/neo_tokens.dart';
 import '../../core/theme/neo_widgets.dart';
@@ -2300,7 +2332,6 @@ EOF_DART_READER
 ​18. lib/features/bookshelf/bookshelf_screen.dart
 ​cat << 'EOF_DART_SHELF' > lib/features/bookshelf/bookshelf_screen.dart
 import 'dart:async';
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/database/app_database.dart';
