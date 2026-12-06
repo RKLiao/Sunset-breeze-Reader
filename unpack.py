@@ -1,3 +1,4 @@
+```python
 import os, shutil
 
 if os.path.exists("test"):
@@ -68,26 +69,24 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  flutter_riverpod: ^2.5.1
-  riverpod_annotation: ^2.3.5
-  drift: ^2.18.0
-  sqlite3_flutter_libs: ^0.5.24
-  path_provider: ^2.1.3
+  flutter_riverpod: ^2.6.1
+  drift: ^2.32.0
+  sqlite3_flutter_libs: ^0.5.42
+  path_provider: ^2.1.5
   path: ^1.9.0
   flutter_rust_bridge: ^2.0.0
-  file_picker: ^8.0.5
-  permission_handler: ^11.3.1
-  shared_preferences: ^2.2.3
-  uuid: ^4.4.0
-  crypto: ^3.0.3
+  file_picker: ^8.3.7
+  permission_handler: ^11.4.0
+  shared_preferences: ^2.5.3
+  uuid: ^4.5.1
+  crypto: ^3.0.6
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^4.0.0
-  build_runner: ^2.4.11
-  drift_dev: ^2.18.0
-  riverpod_generator: ^2.4.0
+  flutter_lints: ^5.0.0
+  build_runner: ^2.10.0
+  drift_dev: ^2.32.0
 
 flutter:
   uses-material-design: true
@@ -3146,3 +3145,4 @@ for path, content in files.items():
         f.write(content)
 
 print(f"Successfully unpacked {len(files)} source files!")
+```
