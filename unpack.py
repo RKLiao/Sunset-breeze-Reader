@@ -74,7 +74,7 @@ dependencies:
   path_provider: ^2.1.5
   path: ^1.9.0
   flutter_rust_bridge: ^2.0.0
-  file_picker: ^8.3.7
+  file_picker: any
   permission_handler: ^11.4.0
   shared_preferences: ^2.5.3
   uuid: ^4.5.1
