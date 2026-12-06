@@ -1,4 +1,3 @@
-```python
 import os, shutil
 
 if os.path.exists("test"):
@@ -3145,4 +3144,3 @@ for path, content in files.items():
         f.write(content)
 
 print(f"Successfully unpacked {len(files)} source files!")
-```
